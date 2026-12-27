@@ -1,0 +1,24 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hemtt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Downloaded directly: arma-actions/hemtt asks the GitHub API without a token and often hits its rate limit
+      - name: Install HEMTT
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/hemtt.zip" https://github.com/BrettMayson/HEMTT/releases/download/v1.24.0/linux-x64.zip
+          echo "515bfd2f389e867ddf8e00e6bb75b36bfbceccc2582c4320cbb8be1b216680d2  $RUNNER_TEMP/hemtt.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/hemtt.zip" -d "$RUNNER_TEMP/hemtt"
+          chmod +x "$RUNNER_TEMP/hemtt/hemtt"
+          echo "$RUNNER_TEMP/hemtt" >> "$GITHUB_PATH"
+      - run: hemtt check

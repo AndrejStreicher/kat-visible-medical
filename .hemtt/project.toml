@@ -1,0 +1,17 @@
+name = "KAT Visible Medical"
+prefix = "katvis"
+author = "AndrejStreicher"
+mainprefix = "x"
+
+[version]
+major = 0
+minor = 1
+patch = 0
+git_hash = 0
+
+[files]
+include = [
+    "mod.cpp",
+    "README.md",
+    "LICENSE.md",
+]
